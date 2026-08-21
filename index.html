@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little Adventures — Stories that teach & inspire</title>
+  <meta name="description" content="Little Adventures — printable educational children's stories for ages up to 10.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <img src="assets/logo.jpg" alt="Little Adventures logo">
+      <span>Little Adventures</span>
+    </a>
+    <nav>
+      <a href="#stories">Stories</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="cart-button" onclick="openCart()" aria-label="Open shopping cart">
+      🛒 Cart <span id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">READ • LEARN • IMAGINE</p>
+      <h1>Little stories.<br><span>Big adventures.</span></h1>
+      <p class="hero-copy">Fun, printable stories that help children discover new ideas, facts and values — one adventure at a time.</p>
+      <div class="hero-actions">
+        <a class="primary-btn" href="#stories">Explore stories</a>
+        <a class="secondary-btn" href="#how">How it works</a>
+      </div>
+      <div class="trust-row">
+        <span>📚 10–20 pages</span>
+        <span>🧠 Learn through stories</span>
+        <span>🖨️ Printable PDF</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="assets/logo.jpg" alt="Little Adventures">
+      <div class="floating-note">✨ New adventures every week</div>
+    </div>
+  </div>
+</section>
+
+<section id="stories" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">THE LIBRARY</p>
+        <h2>Choose an adventure</h2>
+        <p>Short, cheerful stories designed for curious little minds.</p>
+      </div>
+      <div class="filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="science">Science</button>
+        <button class="filter" data-filter="animals">Animals</button>
+        <button class="filter" data-filter="values">Values</button>
+        <button class="filter" data-filter="space">Space</button>
+      </div>
+    </div>
+    <div id="productGrid" class="product-grid"></div>
+  </div>
+</section>
+
+<section id="how" class="section soft">
+  <div class="container">
+    <div class="section-head centered">
+      <p class="eyebrow">SIMPLE FOR PARENTS</p>
+      <h2>From adventure to PDF in a few steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Pick a story</h3><p>Choose a story by topic or age and add it to your cart.</p></div>
+      <div class="step"><b>02</b><h3>Checkout</h3><p>Review the stories and see the total in Egyptian pounds.</p></div>
+      <div class="step"><b>03</b><h3>Pay</h3><p>Use the Egyptian payment method shown at checkout.</p></div>
+      <div class="step"><b>04</b><h3>Get the PDF</h3><p>After payment verification, the purchased PDF is delivered.</p></div>
+    </div>
+    <div class="important">
+      <strong>Payment note:</strong> This first version is a free static storefront. It does not falsely claim to verify InstaPay/Vodafone Cash transfers automatically. Secure automatic delivery requires a payment/verification backend.
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="container about">
+    <div>
+      <p class="eyebrow">OUR IDEA</p>
+      <h2>Stories children enjoy — with something to take away.</h2>
+      <p>Little Adventures turns simple information into memorable stories. A child can laugh, imagine, discover and learn without feeling like they're studying.</p>
+    </div>
+    <div class="age-card">
+      <span>👧🧒</span>
+      <strong>Made for little explorers</strong>
+      <p>Stories for children up to 10 years old.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer">
+    <img src="assets/logo.jpg" alt="">
+    <span>© <span id="year"></span> Little Adventures</span>
+    <span>Made for curious little minds ✨</span>
+  </div>
+</footer>
+
+<div id="cartOverlay" class="overlay" onclick="closeCart(event)">
+  <aside class="cart-panel" onclick="event.stopPropagation()">
+    <div class="cart-head"><h2>Your cart</h2><button onclick="closeCart()">✕</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">0 EGP</strong></div>
+    <button class="primary-btn full" onclick="checkout()">Checkout</button>
+    <p class="mini-note">Digital PDF • No shipping</p>
+  </aside>
+</div>
+
+<div id="checkoutOverlay" class="overlay" onclick="closeCheckout(event)">
+  <div class="checkout-modal" onclick="event.stopPropagation()">
+    <div class="cart-head"><h2>Checkout</h2><button onclick="closeCheckout()">✕</button></div>
+    <div id="checkoutSummary"></div>
+    <div class="payment-box">
+      <h3>Payment in Egypt</h3>
+      <p>For the launch version, place your payment instructions here (for example InstaPay or Vodafone Cash). Keep this section editable.</p>
+      <div class="payment-placeholder">YOUR PAYMENT DETAILS</div>
+      <label>Order name / email
+        <input id="customerInfo" type="text" placeholder="Parent name or email">
+      </label>
+      <label>Transfer reference (optional)
+        <input id="reference" type="text" placeholder="Transaction reference">
+      </label>
+    </div>
+    <button class="primary-btn full" onclick="placeOrder()">Submit order</button>
+    <p id="orderMessage" class="order-message"></p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
